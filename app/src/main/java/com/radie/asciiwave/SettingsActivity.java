@@ -17,7 +17,7 @@ public class SettingsActivity extends Activity {
  }
  void start(){ if(checkSelfPermission("android.permission.RECORD_AUDIO")!=0){requestPermissions(new String[]{"android.permission.RECORD_AUDIO"},7);return;}
  try{visualizer=new Visualizer(0);visualizer.setCaptureSize(Visualizer.getCaptureSizeRange()[1]);visualizer.setDataCaptureListener(new Visualizer.OnDataCaptureListener(){
- public void onWaveFormDataCapture(byte[] d,int rate){update(d);} public void onFftDataCapture(byte[] d,int rate){}
+ public void onWaveFormDataCapture(Visualizer v,byte[] d,int rate){update(d);} public void onFftDataCapture(Visualizer v,byte[] d,int rate){}
  },Visualizer.getMaxCaptureRate()/2,true,false);visualizer.setEnabled(true);active=true;}catch(Exception e){Toast.makeText(this,"Visualizer недоступен: "+e.getMessage(),Toast.LENGTH_LONG).show();}
  }
  void update(byte[] d){String s=symbol.getText().toString();if(s.isEmpty())s="█";int n=24;StringBuilder b=new StringBuilder();for(int i=0;i<n;i++){int idx=i*d.length/n;int val=(d[idx]&255)-128;int h=Math.max(0,Math.min(7,(int)(Math.abs(val)*gain.getProgress()/100.0/5)));b.append(s.repeat(Math.max(1,h))).append(' ');}final String out=b.toString();runOnUiThread(()->{preview.setText(out);WaveWidget.render(this,out,color);});}
